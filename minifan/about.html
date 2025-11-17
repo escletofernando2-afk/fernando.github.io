@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | DailyNova Tech</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --primary: #2e8fff;
+  --accent: #00d4ff;
+  --bg-dark: #0b1021;
+  --bg-light: rgba(255,255,255,0.05);
+  --text: #e2e8f0;
+  --text-light: #cdd6f4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+body { background: linear-gradient(135deg, #001a33 0%, #000814 100%); color: var(--text); overflow-x: hidden; }
+/* Header Styles */
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+}
+
+/* Logo */
+ .logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+}
+
+.logo:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px var(--accent), 0 0 40px rgba(0, 212, 255, 0.3);
+}
+
+.logo-container h1 {
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-name {
+  font-size: 1.4rem;
+  color: var(--accent);
+  text-shadow: 0 0 5px var(--accent);
+}
+
+/* Navigation */
+nav a {
+  color: var(--text);
+  margin: 0 15px;
+  text-decoration: none;
+  position: relative;
+  font-weight: 500;
+  transition: 0.3s;
+}
+nav a.active::after,
+nav a:hover::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  left: 0;
+  bottom: -4px;
+  border-radius: 2px;
+}
+
+/* Cart Icon */
+.cart-icon {
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.cart-icon:hover {
+  transform: scale(1.2);
+}
+
+/* Responsive */
+@media(max-width:768px) {
+  .header-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav a {
+    margin: 5px 10px;
+  }
+}
+
+
+/* ===== HEADER ===== */
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 5%; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+header a.logo img { height: 50px; transition: transform 0.3s ease; }
+header a.logo img:hover { transform: rotate(-5deg) scale(1.05); }
+nav a {
+  color: var(--text); margin: 0 15px; text-decoration: none; font-weight: 500; position: relative;
+}
+nav a.active::after, nav a:hover::after {
+  content: ""; position: absolute; width: 100%; height: 2px; background: var(--accent); left: 0; bottom: -4px;
+  border-radius: 2px;
+}
+.cart-icon { cursor: pointer; font-size: 1.4rem; }
+
+/* ===== HERO ===== */
+.hero {
+  height: 60vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(46,143,255,0.3), rgba(0,212,255,0.3)), 
+              url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80') center/cover;
+  text-align: center; color: white; position: relative; clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+.hero h2 { font-size: 3rem; text-shadow: 0 0 10px var(--accent); }
+.hero p { font-size: 1.2rem; margin-top: 1rem; }
+
+/* ===== ABOUT ===== */
+.about {
+  background: var(--bg-dark); padding: 6rem 10%; clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 100%);
+  position: relative; z-index: 1;
+}
+.about h2 { font-size: 2.5rem; margin-bottom: 1rem; color: var(--accent); text-align: center; }
+.about p { margin: 1rem auto; max-width: 700px; line-height: 1.7; color: var(--text-light); text-align: center; }
+.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 3rem; }
+.member {
+  background: var(--bg-light); padding: 2rem; border-radius: 25px; width: 220px; backdrop-filter: blur(15px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.member:hover { transform: translateY(-10px); box-shadow: 0 0 20px var(--accent); }
+.member img { width: 100%; border-radius: 50%; margin-bottom: 1rem; border: 3px solid var(--accent); }
+
+/* ===== FOOTER ===== */
+footer { text-align: center; padding: 2rem; background: rgba(255,255,255,0.05); color: #8fa8d6; margin-top: 3rem; }
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .team { flex-direction: column; align-items: center; }
+  .member { width: 90%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <a href="index.html">
+      <img src="image../logo.jpg" alt="DailyNova Tech Logo" class="logo">
+    </a>
+    <h1>DailyNova Tech</h1>
+  </div>
+
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="product.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  <div class="cart-icon">🛒</div>
+</header>
+                                                                                 
+    
+
+<section class="hero">
+  <div>
+    <h2>Innovating Your Tech Experience</h2>
+    <p>Smart gadgets designed for work, travel, and everyday life.</p>
+  </div>
+</section>
+
+<section class="about">
+  <h2>About DailyNova Tech</h2>
+  <p>At <strong>DailyNova Tech</strong>, we merge style with functionality to create futuristic portable gadgets that make your life easier and smarter.</p>
+
+  <div class="team">
+    <div class="member">
+      <img src="image../fernando.png" alt="Founder">
+      <h4>Roel Ian Fernando</h4>
+      <p>Founder & CEO</p>
+    </div>
+    <div class="member">
+      <img src="image../colmo.jpg" alt="Designer">
+      <h4>Rovelyn Colmo</h4>
+      <p>Lead Product Designer</p>
+    </div>
+    <div class="member">
+      <img src="image../gomez.jpg" alt="Engineer">
+      <h4>Jonalyn Gomez</h4>
+      <p>Head Engineer</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 DailyNova Tech. All rights reserved.
+</footer>
+
+</body>
+</html>

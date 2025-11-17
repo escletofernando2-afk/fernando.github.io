@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Categories</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+  <style>/* style.css - Blue theme */
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+:root{
+  --primary:#2563eb; /* blue */
+  --primary-600:#1e40af;
+  --bg:#f6fbff;
+  --card:#ffffff;
+  --muted:#64748b;
+  --dark:#0f1724;
+}
+body{background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased;line-height:1.45}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.header{background:var(--card);box-shadow:0 6px 18px rgba(37,99,235,0.06)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;background:linear-gradient(135deg,var(--primary),var(--primary-600));border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.brand h1{font-size:18px;color:var(--primary-600)}
+.search{flex:1;margin:0 20px;display:flex;gap:8px;align-items:center}
+.search input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid #e6eefc;background:#fbfdff}
+.search button{background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+.nav{display:flex;align-items:center;gap:12px}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+.nav a.active, .nav a:hover{color:var(--primary)}
+
+/* Hero */
+.hero{background:linear-gradient(90deg, rgba(37,99,235,0.06), rgba(37,99,235,0.02));padding:56px 0;border-bottom:1px solid rgba(37,99,235,0.04)}
+.hero-inner{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.hero-text{flex:1;min-width:280px}
+.hero-text h2{font-size:32px;color:var(--primary-600;margin-bottom:8px)}
+.hero-text p{color:var(--muted);margin-bottom:18px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--primary);color:#fff;padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.btn-outline{background:transparent;border:1px solid var(--primary);color:var(--primary);padding:10px 16px;border-radius:10px}
+
+/* Featured product */
+.featured{display:flex;gap:30px;align-items:center;padding:44px 0;flex-wrap:wrap}
+.featured .img{flex:1;min-width:280px}
+.featured img{width:100%;max-width:460px;border-radius:14px;box-shadow:0 12px 35px rgba(16,24,40,0.08)}
+.featured-info{flex:1;min-width:280px}
+.price{font-size:22px;color:var(--primary-600;font-weight:700;margin-bottom:12px}
+
+/* Grid (categories/products) */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(16,24,40,0.04);display:flex;flex-direction:column;gap:12px}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.card h4{font-size:16px}
+.card .desc{color:var(--muted);font-size:13px}
+.card .price{color:var(--primary);font-weight:700}
+
+/* Product page */
+.product-wrap{display:flex;gap:40px;align-items:start;padding:48px 0;flex-wrap:wrap}
+.product-gallery{flex:1;min-width:300px}
+.product-main{width:100%;border-radius:12px;overflow:hidden}
+.thumb-row{display:flex;gap:10px;margin-top:10px}
+.thumb-row img{width:68px;height:68px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.thumb-row img.active{border-color:var(--primary)}
+
+/* Info */
+.info h2{font-size:22px;color:var(--primary-600);margin-bottom:6px}
+.info p{color:var(--muted);margin-bottom:14px}
+.info .price{font-size:20px;color:var(--primary-600);font-weight:700;margin-bottom:12px}
+.option{margin-bottom:12px}
+.option label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.select, .qty{padding:10px;border-radius:8px;border:1px solid #e6eefc;background:#fff;color:var(--dark);width:100%}
+.actions{display:flex;gap:12px;margin-top:12px}
+.qty-inline{display:flex;align-items:center;gap:8px}
+.qty-inline input{width:80px}
+
+/* Cart icon */
+.cart-icon{position:relative;cursor:pointer}
+.cart-badge{position:absolute;top:-8px;right:-10px;background:var(--primary);color:#fff;padding:4px 8px;border-radius:999px;font-size:12px;}
+
+/* Cart page */
+.cart-item{display:flex;gap:16px;align-items:center;padding:14px;border-radius:12px;background:#fff}
+.cart-item img{width:100px;height:100px;object-fit:cover;border-radius:8px}
+.cart-item .meta{flex:1}
+.cart-item .actions{display:flex;gap:8px;align-items:center}
+
+/* Footer */
+.footer{padding:36px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(37,99,235,0.04);margin-top:40px}
+
+/* Utilities */
+.center{text-align:center}
+@media(max-width:900px){
+  .hero-inner, .featured{flex-direction:column;align-items:center}
+  .search{margin:10px 0 0 0;width:100%}
+}
+</style>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand"><div class="logo">CT</div><h1>CoolTech Shop</h1></div>
+      <div class="search"><input placeholder="Search categories..."><button>Search</button></div>
+      <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="categories.html" class="active">Categories</a>
+        <a href="product.html">Product</a>
+        <a href="cart.html">Cart <span class="cart-badge">0</span></a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:40px 0">
+    <h2 style="color:var(--primary);margin-bottom:16px">Categories</h2>
+    <div class="grid">
+      <div class="card center">
+        <img src="https://img.icons8.com/fluency/400/fan.png" alt="fans">
+        <h4>Mini Fans</h4>
+        <div class="desc">Compact fans for on-the-go cooling.</div>
+      </div>
+      <div class="card center">
+        <img src="https://img.icons8.com/fluency/400/light-on.png" alt="lights">
+        <h4>LED Lights</h4>
+        <div class="desc">Portable lamps and reading lights.</div>
+      </div>
+      <div class="card center">
+        <img src="https://img.icons8.com/fluency/400/power-bank.png" alt="power">
+        <h4>Power Banks</h4>
+        <div class="desc">Keep your devices charged.</div>
+      </div>
+      <div class="card center">
+        <img src="https://img.icons8.com/fluency/400/travel.png" alt="travel">
+        <h4>Travel Essentials</h4>
+        <div class="desc">Gear for trips & outdoor adventures.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container">© 2025 CoolTech Shop</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

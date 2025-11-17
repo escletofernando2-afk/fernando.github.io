@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DailyNova Tech | Products</title>
+<style>
+  :root {
+    --primary: #2e8fff;
+    --accent: #00d4ff;
+    --bg: #0b1021;
+    --text: #e2e8f0;
+    --glass: rgba(255,255,255,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+  body {
+    background: radial-gradient(circle at top right, #001a33, #000814);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+}
+
+.logo:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px var(--accent), 0 0 40px rgba(0, 212, 255, 0.3);
+}
+
+.logo-container h1 {
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 5%;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { color: var(--accent); font-size: 1.6rem; }
+  nav a {
+    color: var(--text); text-decoration: none; margin: 0 15px;
+    position: relative; transition: 0.3s;
+  }
+  nav a::after {
+    content: ""; position: absolute; left: 0; bottom: -4px;
+    width: 0; height: 2px; background: var(--accent); transition: 0.3s;
+  }
+  nav a:hover::after, nav a.active::after { width: 100%; }
+  .cart-icon { cursor: pointer; font-size: 1.3rem; position: relative; }
+  #cart-count {
+    position: absolute; top: -10px; right: -12px;
+    background: var(--accent); border-radius: 50%;
+    padding: 2px 7px; font-size: 0.8rem; color: #000;
+  }
+
+  /* ===== SLIDESHOW ===== */
+/* ===== SLIDESHOW ===== */
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 450px; /* slightly taller to make the image visible */
+  overflow: hidden;
+  border-bottom: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ensures full coverage without distortion */
+  filter: brightness(85%); /* not too dark */
+  transition: transform 8s ease;
+}
+
+.slide.active img {
+  transform: scale(1.05); /* smooth zoom effect */
+}
+
+.caption {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 1.2rem 2rem;
+  border-radius: 12px;
+  color: #fff;
+  max-width: 80%;
+  backdrop-filter: blur(6px);
+}
+
+.caption h2 {
+  color: var(--accent);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.caption p {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+  /* ===== PRODUCTS GRID ===== */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 4rem 8%;
+  }
+  .product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--glass);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,212,255,0.1);
+  transition: 0.3s;
+}
+
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+  .product-card img {
+  width: 100%;
+  height: 200px;        /* fixed height for all product images */
+  object-fit: cover;    /* ensures image fills the box without distortion */
+  border-radius: 15px;
+  margin-bottom: 1rem;
+}
+
+  .product-card h3 { color: var(--accent); margin-bottom: 0.5rem; }
+  .product-card p { color: #cdd6f4; margin-bottom: 1rem; }
+  .price {
+    font-size: 1.2rem; font-weight: bold; color: var(--primary); margin-bottom: 1rem;
+  }
+  .btn, .btn-outline {
+    padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600;
+    border: none; transition: 0.3s;
+  }
+  .btn { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #000; }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 0 10px var(--accent); }
+  .btn-outline {
+    background: transparent; border: 2px solid var(--accent); color: var(--accent);
+  }
+  .btn-outline:hover { background: var(--accent); color: #000; }
+
+  /* ===== CART PANEL ===== */
+  .cart-panel {
+    position: fixed; top: 0; right: -400px; width: 340px; height: 100vh;
+    background: rgba(20,30,60,0.95);
+    box-shadow: -4px 0 20px rgba(0,0,0,0.6);
+    transition: 0.4s; display: flex; flex-direction: column;
+    padding: 2rem; z-index: 999;
+  }
+  .cart-panel.open { right: 0; }
+  .cart-panel h3 { text-align: center; color: var(--accent); margin-bottom: 1rem; }
+  #cart-items { list-style: none; overflow-y: auto; flex: 1; }
+  #cart-items li {
+    background: rgba(255,255,255,0.05); padding: 10px; margin: 8px 0; border-radius: 8px;
+  }
+  .cart-controls {
+    display: flex; justify-content: space-between; margin-top: 6px;
+  }
+  .cart-controls button {
+    background: var(--accent); border: none; border-radius: 6px;
+    padding: 5px 8px; cursor: pointer;
+  }
+  .cart-controls .remove { background: crimson; color: white; }
+  .cart-total { text-align: center; padding-top: 10px; border-top: 1px solid #444; }
+
+  footer {
+    text-align: center; padding: 2rem;
+    background: rgba(255,255,255,0.04); color: #8fa8d6; font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <a href="index.html">
+      <img src="image../logo.jpg" alt="DailyNova Tech Logo" class="logo">
+    </a>
+    <h1>DailyNova Tech</h1>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product.html" class="active">Products</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="cart-icon" onclick="toggleCart()">🛒<span id="cart-count">0</span></div>
+</header>
+
+
+<!-- ===== PROMOTION SLIDESHOW ===== -->
+<section class="slideshow">
+  <div class="slides">
+    <div class="slide active">
+      <img src="image../pop.jpg" alt="Promo 1">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="slide">
+      <img src="image../key.jpg" alt="Promo 2">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="slide">
+      <img src="image../promo.jpg" alt="Promo 3">
+      <div class="caption">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS SECTION ===== -->
+<section class="products">
+  <div class="product-card">
+    <img src="image../mini.jpg" alt="Mini Fan">
+    <h3>Mini Fan</h3>
+    <p>Compact cooling on the go — quiet, efficient, and portable.</p>
+    <div class="price">₱200</div>
+    <button class="btn" onclick="addToCart('Mini Fan', 499)">Add to Cart</button>
+          <br>
+    <button class="btn-outline" onclick="buyNow('Mini Fan', 499)">Buy Now</button>
+  </div>
+
+  <div class="product-card">
+    <img src="image../light.jpg" alt="LED Light">
+    <h3>LED Light</h3>
+    <p>Bright and energy-saving LED for any setting — compact and stylish.</p>
+    <div class="price">₱299</div>
+    <button class="btn" onclick="addToCart('LED Light', 299)">Add to Cart</button>
+    <br>
+    <button class="btn-outline" onclick="buyNow('LED Light', 299)">Buy Now</button>
+  </div>
+
+  <div class="product-card">
+    <img src="image../po.jpg" alt="Bluetooth Speaker">
+    <h3>Bluetooth Speaker</h3>
+    <p>Wireless sound with deep bass and clear vocals in a pocket-sized form.</p>
+    <div class="price">₱300</div>
+    <button class="btn" onclick="addToCart('Bluetooth Speaker', 699)">Add to Cart</button>
+       <br>
+    <button class="btn-outline" onclick="buyNow('Bluetooth Speaker', 699)">Buy Now</button>
+  </div>
+
+  <div class="product-card">
+    <img src="image../okey.jpg" alt="Powerbank">
+    <h3>Portable Powerbank</h3>
+    <p>Charge anywhere — high-capacity and fast-charging in one sleek design.</p>
+    <div class="price">₱399</div>
+    <button class="btn" onclick="addToCart('Portable Powerbank', 799)">Add to Cart</button>
+       <br>
+    <button class="btn-outline" onclick="buyNow('Portable Powerbank', 799)">Buy Now</button>
+  </div>
+
+  <div class="product-card">
+    <img src="image../holder.jpg" alt="Phone Holder">
+    <h3>Phone Holder Stand</h3>
+    <p>Stable and adjustable stand perfect for watching, recording, or streaming.</p>
+    <div class="price">₱99</div>
+    <button class="btn" onclick="addToCart('Phone Holder Stand', 199)">Add to Cart</button>
+    <br>
+    <button class="btn-outline" onclick="buyNow('Phone Holder Stand', 199)">Buy Now</button>
+  </div>
+
+  <div class="product-card">
+    <img src="image../ambot.jpg" alt="5-in-1 Minifan light">
+    <h3>5-in-1 Minifan Light</h3>
+    <p>Fan, Light, Speaker, Powerbank, and Phone Holder in one sleek device.</p>
+    <div class="price">₱899</div>
+    <button class="btn" onclick="addToCart('Phone Holder Stand', 199)">Add to Cart</button>
+    <br>
+    <button class="btn-outline" onclick="buyNow('Phone Holder Stand', 199)">Buy Now</button>
+  
+  </div>
+   <div class="product-card">
+    <img src="image../pindot.jpg" alt="5-in-1 Minifan light">
+    <h3>5-in-1 Minifan Light</h3>
+    <p>Fan, Light, Speaker, Powerbank, and Phone Holder in one sleek device.</p>
+    <div class="price">₱899</div>
+    <button class="btn" onclick="addToCart('Phone Holder Stand', 199)">Add to Cart</button>
+    <br>
+    <button class="btn-outline" onclick="buyNow('Phone Holder Stand', 199)">Buy Now</button>
+  
+  </div>
+   <div class="product-card">
+    <img src="image../char.jpg" alt="5-in-1 Minifan light">
+    <h3>5-in-1 Minifan Light</h3>
+    <p>Fan, Light, Speaker, Powerbank, and Phone Holder in one sleek device.</p>
+    <div class="price">₱899</div>
+    <button class="btn" onclick="addToCart('Phone Holder Stand', 199)">Add to Cart</button>
+    <br>
+    <button class="btn-outline" onclick="buyNow('Phone Holder Stand', 199)">Buy Now</button>
+  </div>
+</section>
+
+<!-- ===== CART PANEL ===== -->
+<div id="cartPanel" class="cart-panel">
+  <h3>Your Cart</h3>
+  <ul id="cart-items"></ul>
+  <div class="cart-total">
+    <p>Total: ₱<span id="total-price">0</span></p>
+    <button class="btn" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<footer>
+  © 2025 DailyNova Tech. All rights reserved.
+</footer>
+
+<script>
+let cart = [];
+
+// ===== SLIDESHOW =====
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === index);
+  });
+}
+setInterval(() => {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}, 4000);
+
+// ===== CART LOGIC =====
+function addToCart(name, price){
+  let existing = cart.find(item => item.name === name);
+  if(existing){ existing.qty += 1; }
+  else{ cart.push({name, price, qty: 1}); }
+  updateCart();
+}
+
+function buyNow(name, price){
+  addToCart(name, price);
+  alert(`Redirecting to checkout for ${name}...`);
+}
+
+function updateCart(){
+  const cartItems = document.getElementById('cart-items');
+  const total = document.getElementById('total-price');
+  const count = document.getElementById('cart-count');
+  cartItems.innerHTML = '';
+  let totalPrice = 0;
+  cart.forEach((item, index) => {
+    totalPrice += item.price * item.qty;
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span>${item.name}</span><br>
+      <small>₱${item.price} x ${item.qty}</small>
+      <div class="cart-controls">
+        <button onclick="changeQty(${index}, -1)">−</button>
+        <button onclick="changeQty(${index}, 1)">+</button>
+        <button class="remove" onclick="removeItem(${index})">🗑</button>
+      </div>`;
+    cartItems.appendChild(li);
+  });
+  total.textContent = totalPrice;
+  count.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+}
+
+function changeQty(index, delta){
+  cart[index].qty += delta;
+  if(cart[index].qty <= 0) cart.splice(index, 1);
+  updateCart();
+}
+
+function removeItem(index){
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function toggleCart(){
+  document.getElementById('cartPanel').classList.toggle('open');
+}
+
+function checkout(){
+  if(cart.length === 0){ alert('Your cart is empty!'); return; }
+  alert('Thank you for your purchase!');
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+</script>
+
+</body>
+</html>
